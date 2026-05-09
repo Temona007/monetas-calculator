@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Estimate how much you could save on your home loan with Monetas — Australian home loan optimiser."
+    />
+    <title>Mortgage savings calculator | Monetas</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#monetas-calculator">Skip to calculator</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <span class="logo" aria-label="Monetas">Monetas</span>
+        <span class="site-header__tag">Your loan, optimised</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section
+        id="monetas-calculator"
+        class="calculator"
+        aria-labelledby="calc-heading"
+      >
+        <div class="calculator__intro">
+          <p class="eyebrow">Savings calculator</p>
+          <h1 id="calc-heading" class="calculator__title">How much could you save?</h1>
+          <p class="lede">
+            Enter your loan balance and remaining term for a quick estimate. This is
+            illustrative only and not personal advice.
+          </p>
+        </div>
+
+        <form id="calculator-form" class="calculator__form" novalidate>
+          <div class="field">
+            <label class="field__label" for="loan-amount">Loan amount</label>
+            <p class="field__hint" id="loan-hint">Amount left on your loan, in Australian dollars</p>
+            <div class="input-affix">
+              <span class="input-affix__prefix" aria-hidden="true">$</span>
+              <input
+                class="input-affix__control"
+                type="text"
+                id="loan-amount"
+                name="loan_amount"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-describedby="loan-hint"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="loan-term-years">Loan term remaining</label>
+            <p class="field__hint" id="term-hint">Full years remaining on your loan</p>
+            <div class="input-affix input-affix--narrow">
+              <input
+                class="input-affix__control input-affix__control--no-prefix"
+                type="number"
+                id="loan-term-years"
+                name="remaining_years"
+                inputmode="numeric"
+                min="1"
+                max="40"
+                step="1"
+                aria-describedby="term-hint"
+                required
+              />
+              <span class="input-affix__suffix" id="years-suffix">years</span>
+            </div>
+          </div>
+        </form>
+
+        <div
+          id="results-panel"
+          class="results"
+          role="region"
+          aria-live="polite"
+          aria-atomic="true"
+          aria-labelledby="results-legend"
+        >
+          <div class="results__card">
+            <p id="results-legend" class="results__eyebrow">Your estimate</p>
+            <div class="results__hero">
+              <span class="results__label">Estimated total savings</span>
+              <p class="results__total" id="result-total">—</p>
+            </div>
+            <div class="results__row">
+              <span class="results__label" id="y1-label">Estimated year 1 saving</span>
+              <p class="results__y1" id="result-year-one" aria-labelledby="y1-label">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="results-details"
+          class="results-details"
+          tabindex="-1"
+          aria-labelledby="details-heading"
+        >
+          <h2 id="details-heading" class="results-details__title">About this estimate</h2>
+          <p class="results-details__body">
+            This MVP uses standard principal-and-interest amortisation and configurable
+            assumptions (rate improvement, refinance frequency, and fees from your team’s
+            specification). Results are rounded and for comparison only — not credit
+            assistance or a guarantee of savings.
+          </p>
+        </div>
+
+        <div class="calculator__cta">
+          <a
+            class="btn btn--primary"
+            id="cta-find-savings"
+            href="https://form.monetas.com.au/entryform?utm_medium=calc_cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Find my exact savings
+          </a>
+          <p class="fineprint">
+            General information only. Min loan and credit criteria apply. See
+            <a href="https://monetas.com.au/commitment">monetas.com.au/commitment</a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Monetas Financial Technologies — Australian Credit Licence 389087</p>
+    </footer>
+
+    <script src="js/mortgage-savings-engine.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/analytics.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
